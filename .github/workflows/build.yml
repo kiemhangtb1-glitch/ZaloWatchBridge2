@@ -73,7 +73,7 @@ jobs:
           unzip -o src.zip
           ls -la
       - name: Build debug APK
-         run: cd ZaloWatchBridge && gradle assembleDebug --stacktrace
+        run: cd ZaloWatchBridge; gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: ZaloWatchBridge-APK
