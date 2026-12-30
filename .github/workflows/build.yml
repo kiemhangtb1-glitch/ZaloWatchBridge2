@@ -72,6 +72,8 @@ jobs:
           base64 -d src.b64 > src.zip
           unzip -o src.zip
           ls -la
+          sed -i '20,23d' app/src/main/java/vn/zalowatch/bridge/ZaloListener.java
+          sed -i 's/sym_dialog_email/stat_notify_chat/g' app/src/main/java/vn/zalowatch/bridge/ZaloListener.java
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
