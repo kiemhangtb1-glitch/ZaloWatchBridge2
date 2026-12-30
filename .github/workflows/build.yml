@@ -1,0 +1,79 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Unpack source
+        run: |
+          cat > src.b64 <<'EOF'
+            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
+            BwAIAgAASQwAAAAA
+          EOF
+          base64 -d src.b64 > src.zip
+          unzip -o src.zip
+          ls -la
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZaloWatchBridge-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
